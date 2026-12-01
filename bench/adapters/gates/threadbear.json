@@ -1,0 +1,10 @@
+{
+  "ade": "threadbear",
+  "runs": 5,
+  "passed": 5,
+  "at": "2026-11-21T03:42:42.047Z",
+  "harnessCommit": "7b7a8c616c28b4344c12c9d0f20b9f876393955c",
+  "version": "0.1",
+  "bundleSha256": "ba368b55ea02d58469e2eace2385d6d121bbaf4c055727d12285f55557f79ddf",
+  "failures": []
+}

@@ -816,6 +816,44 @@ Adapter `codex-app`:
 | `quit` | default |
 | `processes` | unknown, find in pilot |
 
+### 3.18 Threadbear
+
+| Field | Value |
+|---|---|
+| Adapter ID | `threadbear` (`bench/adapters/threadbear.ts`) |
+| Maker, URL, license | Mike Cann, https://github.com/mikecann/threadbear, MIT |
+| Version | GPUI app 0.1, built from the repo at a pinned commit by `./threadbear setup` (calibrated at 0b79cd91); each `release/YYYY-MM-DD` tag also has a prebuilt Apple Silicon app. Publish the commit |
+| On bench Mac | yes, `~/Applications/Threadbear GPUI.app` for the `ademark` account |
+| Family | NATIVE (Rust, GPUI) plus a Node runner LaunchAgent (`com.mikerosoft.threadbear.runner`) that mirrors threads to a Convex cloud deployment |
+| Data to move aside | none: `~/Library/Application Support/Threadbear` holds the runner config and keys. Threads live in Convex and are deleted by a profile step |
+| Processes | `threadbear-gpui`, `threadbear-web-helper`, the runner's `node` processes under `~/dev/threadbear` |
+| Claude runs via | the runner starts the account's `claude` CLI per thread |
+| Codex runs via | not used in this run |
+| Adds to context | Threadbear MCP tools and instructions; B2 shows how much |
+| Writes global config | Claude Code MCP server entry and hooks for Threadbear |
+| Pin | Opus 5.5, high effort, full access |
+| Side calls (B1) | thread titles and Highlights (a short model call after each turn) |
+| New thread (A3) | cmd+n (File > New Thread); its folder is the runner default `defaults.cwd` |
+| Orchestration (C1) | not supported |
+| Drive (setup) | keys, the `tb` CLI |
+| Traps | the runner only picks up a new `ANTHROPIC_BASE_URL` when restarted; threads persist across resets in Convex |
+| Verify in pilot | process list; window resize to 1600x1000 |
+| Local only | No SSH. Check: the worktree path is on this Mac |
+
+Adapter `threadbear`:
+
+| Method | How |
+|---|---|
+| `installCheck` | app bundle SHA-256 |
+| `reset` | none moved aside; threads deleted after launch |
+| `configure` | runner.json defaults |
+| `launch` | `open -b com.mikerosoft.threadbear.desktop` |
+| `newThread` | cmd+n |
+| `send` | default |
+| `waitDone` | the session log |
+| `quit` | default |
+| `processes` | vendor folders above |
+
 ## 4. Summary
 
 | ADE | Adapter ID | Family | Drive for setup | C1 trigger | Top fairness traps |
