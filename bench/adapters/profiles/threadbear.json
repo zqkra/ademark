@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "ade": "threadbear",
+  "app": {
+    "path": "/Users/ademark/Applications/Threadbear GPUI.app",
+    "version": "0.1+0b79cd91",
+    "bundleSha256": "ba368b55ea02d58469e2eace2385d6d121bbaf4c055727d12285f55557f79ddf",
+    "processNames": [
+      "threadbear-gpui"
+    ]
+  },
+  "window": {
+    "w": 1600,
+    "h": 1000
+  },
+  "calibration": {
+    "appName": "Threadbear GPUI",
+    "bundleId": "com.mikerosoft.threadbear.desktop",
+    "composerRect": {
+      "x": 530,
+      "y": 380,
+      "w": 640,
+      "h": 44
+    },
+    "activeComposerRect": {
+      "x": 515,
+      "y": 876,
+      "w": 560,
+      "h": 34
+    },
+    "launchComposerRect": null,
+    "threadRect": {
+      "x": 500,
+      "y": 45,
+      "w": 680,
+      "h": 740
+    },
+    "focusClick": {
+      "x": 568,
+      "y": 396
+    },
+    "masks": [],
+    "drive": "keys",
+    "dataDirs": [],
+    "launchAgents": []
+  },
+  "login": {
+    "kind": "agent-cli",
+    "files": [],
+    "signIn": null
+  },
+  "reset": {
+    "seeds": [],
+    "jsonKeys": []
+  },
+  "steps": {
+    "afterLaunch": [
+      {
+        "kind": "run",
+        "argv": [
+          "/opt/homebrew/bin/node",
+          "${repo}/bench/adapters/threadbear-reset.mjs"
+        ],
+        "timeoutMs": 150000
+      },
+      {
+        "kind": "wait",
+        "ms": 1500
+      }
+    ],
+    "openProject": [],
+    "configure": {
+      "claude": []
+    },
+    "quit": []
+  },
+  "timed": {
+    "launch": [
+      {
+        "kind": "open",
+        "bundleId": "com.mikerosoft.threadbear.desktop"
+      }
+    ],
+    "newThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+n"
+      }
+    ],
+    "send": [
+      {
+        "kind": "enter"
+      }
+    ],
+    "longThread": [
+      {
+        "kind": "click",
+        "point": {
+          "x": 820,
+          "y": 540
+        }
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "type",
+        "text": "LONGTHREAD-END"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "enter"
+      }
+    ],
+    "shortThread": [
+      {
+        "kind": "click",
+        "point": {
+          "x": 820,
+          "y": 540
+        }
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "type",
+        "text": "Seeded. This thread is open"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "enter"
+      }
+    ]
+  },
+  "waitDone": {
+    "cwd": "worktree",
+    "idleFallback": false
+  },
+  "processes": {
+    "vendorDirs": [
+      "~/Applications/Threadbear Runner.app",
+      "~/Library/Application Support/Threadbear",
+      "~/dev/threadbear"
+    ],
+    "launchAgentLabels": [
+      "com.mikerosoft.threadbear.runner"
+    ],
+    "teamId": null,
+    "agentExecutables": [
+      "claude",
+      "/Users/ademark/.local/share/claude/versions/"
+    ]
+  },
+  "orchestrationTrigger": null,
+  "notes": [
+    "Calibrated 2026-11-19 on Threadbear GPUI 0.1 at cce4c715 (built for this account by ./threadbear setup) in a real 1600x1000 window. The display is 1920x1080, so the Dock is set to auto-hide for this account; with the Dock shown macOS caps the window at 1600x929.",
+    "composerRect 530,380,640,44 is the new-thread composer centred under 'What should we work on?' (placeholder 'Message' at y 396); probe-region returned 538,387,646,82 with OCR found, trimmed to leave out the chip row (model, access) at y 454. OCR read 'Message' and 'ademarkqz' in it (checked).",
+    "activeComposerRect 515,876,560,34: in a thread with messages the composer docks at the bottom of the middle pane, text line at y 893, under a 'Done / Archive' strip; OCR read 'ademarkqz' (checked).",
+    "timed.newThread is cmd+n (File > New Thread): it opens the centred new-thread composer, focused, in the default folder from runner.json defaults.cwd (~/arena/threadbear). Checked from inside a thread.",
+    "First launch shows a 5-step tour (agents, where threads start, phone pairing, extras). Done once in the GUI: 'Review by another lab' turned off (factory on; it would have Codex review Claude's changes), Keep the Mac awake left on (factory). The 'Finish setting up' list was hidden. These live in ~/Library/Application Support/Threadbear and Convex, which a reset does not move.",
+    "Pins: runner.json defaults models.claude claude-opus-5-5, efforts.claude high, permissionMode full; the new-thread composer shows 'Claude \u00b7 Opus 5.5 \u00b7 High' and 'Full access' (checked). Factory effort is Medium.",
+    "dataDirs is empty on purpose: ~/Library/Application Support/Threadbear holds the runner's config, Convex deploy key and runner key; moving it aside unregisters the runner. Threads live in the Convex deployment, so afterLaunch deletes them all (bench/adapters/threadbear-reset.mjs, through Threadbear's tb CLI).",
+    "afterLaunch restarts the runner LaunchAgent (launchctl kickstart -k gui/<uid>/com.mikerosoft.threadbear.runner, from threadbear-reset.mjs since a profile step cannot run a shell) so it and the claude processes it starts inherit the harness's ANTHROPIC_BASE_URL; the GPUI app never restarts the runner by itself.",
+    "Side calls: after each turn Threadbear writes Highlights (a short model call) and a thread title; both go through the same runner.",
+    "Masks stay empty: GPUI repaints the whole window (as super.engineering).",
+    "A message sent during calibration showed '275 out \u00b7 82k in' for one 'Reply with just the word ok' turn (two requests: the reply and Threadbear's end_turn tool call).",
+    "For runs, runner.json followMain is false: otherwise the app rebuilds itself from main in the background (a 19-minute local release build on 2026-11-19) and the runner redeploys itself with its unit tests.",
+    "Smoke 1 (2026-11-19 23:10): A1/A2 timed out because the launch composer is not focused until clicked, so focusClick 860,400 (inside the new-thread composer). A4 timed out because Threadbear's composer applies the Mac's autocorrection as each word ends and sent 'Replay:hi' (capital R), which the replay server does not match; for this account NSAutomaticCapitalizationEnabled, NSAutomaticSpellingCorrectionEnabled and NSAutomaticPeriodSubstitutionEnabled are off (defaults -g).",
+    "Smoke 1: A5/A7 counted no runner or agent processes, so vendorDirs now leads with ~/Applications/Threadbear Runner.app (the LaunchAgent's own app; node and the claude processes descend from it).",
+    "longThread/shortThread use Open Anything (cmd+k), type text from the thread, Enter, as super.engineering's palette. Unchecked until the next smoke.",
+    "Smoke 2: A1/A2 still timed out: a click in the empty right part of the composer (860,400) does not focus it; a click on the placeholder text (568,396) does (checked after a cold open). Drafts survive a relaunch.",
+    "Smoke 2: the replay server answers Threadbear's title side call with 'ok', so every thread is titled 'ok' and Open Anything (cmd+k) cannot tell them apart; its 'Nothing by that name' box stayed open and covered A3/A4. longThread/shortThread now click the first and second Inbox rows (newest on top: A11 makes the short seed thread, then the long one). threadRect grown to 500,45,680,740 so a long thread's last lines (just above the docked composer) are inside it.",
+    "2026-11-21: longThread/shortThread open by Open Anything (cmd+k) on each seed's last reply, which it searches: the long one ends with LONGTHREAD-END, the short one says 'Seeded. This thread is open'. Clicking Inbox rows 1 and 2 opened leftover threads from earlier tests that ended on a card, as the Inbox keeps threads that need you at the top, so every full-run A11 was 'the short thread did not show before the open'.",
+    "2026-11-21: each palette open starts with a click in the thread (820,540): Open Anything that picks the thread already open leaves nothing focused, so the next cmd+k did nothing and every A11 repetition after the first timed out (a Threadbear bug, fixed on main in 331ce5946 on 2026-11-21; the click is harmless with the fix).",
+    "Calibrated and gated on a rented Mac mini M2 with 16 GB (Scaleway, macOS 27), not the reference M4, at Threadbear 0b79cd91. Two local harness changes were used there and are not in this PR: a display override for its virtual 1920x1080 screen (system_profiler listed none) and allowing swap. Rects and the bundle hash need checking on the reference Mac."
+  ],
+  "agentGuide": "Cmd+N starts a new thread in the default folder; the message box is at the bottom of the middle pane."
+}
