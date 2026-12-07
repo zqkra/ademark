@@ -387,9 +387,19 @@ describe("validateProfile", () => {
         expect(json.steps.beforeColdQuit).toEqual([{ kind: "keys", combo: "cmd+n" }, { kind: "wait", ms: 1500 }]);
         expect(json.steps.beforeRelaunchQuit).toEqual(json.steps.beforeColdQuit);
       }
+      // 2026-12-07, DAEX 1.2.140-beta.3: stop any active A9 smoke stream and open New Chat (cmd+shift+n) before quit so A1/A2 land in composerRect (EarlyWorkComposer).
+      if (json.ade === "daex") {
+        expect(json.steps.beforeColdQuit).toEqual([
+          { kind: "click", point: { x: 1424, y: 955 } },
+          { kind: "wait", ms: 400 },
+          { kind: "keys", combo: "cmd+shift+n" },
+          { kind: "wait", ms: 1500 },
+        ]);
+        expect(json.steps.beforeRelaunchQuit).toEqual(json.steps.beforeColdQuit);
+      }
     }
     // The folder is not read in a fixed order.
-    expect([...users].sort()).toEqual(["capy", "conductor", "orca", "superset"]);
+    expect([...users].sort()).toEqual(["capy", "conductor", "daex", "orca", "superset"]);
   });
 
   // 2026-11-10 (ADEMARK-53): every Orca A3 video showed the probe in a fresh shell ("command not found: dclaude").

@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "ade": "daex",
+  "app": {
+    "path": "/Applications/ADE.app",
+    "version": "1.2.140",
+    "bundleSha256": "eedf52f2cb6f5efece329db7ba07ed08e2621ed7a47565b1a41291c2edc1c328",
+    "processNames": [
+      "ADE",
+      "ADE Helper",
+      "ADE Helper (Renderer)",
+      "ADE Helper (GPU)",
+      "ADE Helper (Plugin)",
+      "DAEX Brain",
+      "ADE Brain"
+    ]
+  },
+  "window": {
+    "w": 1600,
+    "h": 1000
+  },
+  "calibration": {
+    "appName": "ADE",
+    "bundleId": "com.ade.desktop",
+    "probe": "xkvwjq",
+    "composerRect": {
+      "x": 605,
+      "y": 290,
+      "w": 720,
+      "h": 100
+    },
+    "activeComposerRect": {
+      "x": 465,
+      "y": 894,
+      "w": 980,
+      "h": 46
+    },
+    "launchComposerRect": null,
+    "clearKeys": [
+      "ctrl+a",
+      "ctrl+k",
+      "cmd+a",
+      "delete",
+      "escape"
+    ],
+    "threadRect": {
+      "x": 400,
+      "y": 120,
+      "w": 1060,
+      "h": 760
+    },
+    "focusClick": null,
+    "masks": [],
+    "drive": "cli",
+    "dataDirs": [
+      "~/.ade",
+      "~/.daex",
+      "~/Library/Application Support/ade-desktop"
+    ],
+    "launchAgents": [
+      "com.ade.runtime",
+      "com.ade.watchdog",
+      "com.ade.desktop.ShipIt"
+    ]
+  },
+  "login": {
+    "kind": "app",
+    "files": [
+      "~/.daex/secrets",
+      "~/.daex/account-settings.json",
+      "~/.daex/account-projects.json",
+      "~/.daex/account-vault.json.enc",
+      "~/.daex/account-lanes.json",
+      "~/.daex/cloud-access.json"
+    ],
+    "signIn": "Open DAEX and sign in to the dedicated bench DAEX account (Sign in or create account), then quit it."
+  },
+  "reset": {
+    "seeds": [
+      ".daex/.migrated-v2",
+      ".daex/.machine-trust-reset-v1",
+      ".daex/chat-launch-defaults.json",
+      "Library/Application Support/ade-desktop/ade-state.json",
+      ".daex/tools",
+      "Library/Application Support/ade-desktop/Local Storage"
+    ],
+    "jsonKeys": []
+  },
+  "steps": {
+    "afterLaunch": [
+      {
+        "kind": "wait",
+        "ms": 5000
+      },
+      {
+        "kind": "keys",
+        "combo": "escape"
+      },
+      {
+        "kind": "wait",
+        "ms": 500
+      },
+      {
+        "kind": "clickIfText",
+        "region": {
+          "x": 20,
+          "y": 40,
+          "w": 1000,
+          "h": 40
+        },
+        "texts": [
+          "service restarted",
+          "restarted at"
+        ],
+        "point": {
+          "x": 1568,
+          "y": 60
+        },
+        "timeoutMs": 3000
+      }
+    ],
+    "openProject": [
+      {
+        "kind": "keys",
+        "combo": "escape"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+shift+n"
+      },
+      {
+        "kind": "wait",
+        "ms": 800
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 900
+      },
+      {
+        "kind": "paste",
+        "text": "Open project"
+      },
+      {
+        "kind": "wait",
+        "ms": 900
+      },
+      {
+        "kind": "keys",
+        "combo": "enter"
+      },
+      {
+        "kind": "wait",
+        "ms": 1500
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+a"
+      },
+      {
+        "kind": "paste",
+        "text": "${worktree}"
+      },
+      {
+        "kind": "wait",
+        "ms": 800
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+enter"
+      },
+      {
+        "kind": "wait",
+        "ms": 5000
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+1"
+      },
+      {
+        "kind": "wait",
+        "ms": 1200
+      },
+      {
+        "kind": "click",
+        "point": {
+          "x": 115,
+          "y": 89
+        }
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 640,
+          "y": 330,
+          "w": 460,
+          "h": 70
+        },
+        "texts": [
+          "Opus 5.5",
+          "Opus 5,5",
+          "Opu8 5.5",
+          "Opug 5.5",
+          "Opu$ 5.5"
+        ],
+        "timeoutMs": 20000
+      },
+      {
+        "kind": "click",
+        "point": {
+          "x": 900,
+          "y": 330
+        }
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      }
+    ],
+    "configure": {
+      "claude": [],
+      "codex": []
+    },
+    "quit": [],
+    "returnToThread": [],
+    "beforeColdQuit": [
+      {
+        "kind": "click",
+        "point": {
+          "x": 1424,
+          "y": 955
+        }
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+shift+n"
+      },
+      {
+        "kind": "wait",
+        "ms": 1500
+      }
+    ],
+    "beforeRelaunchQuit": [
+      {
+        "kind": "click",
+        "point": {
+          "x": 1424,
+          "y": 955
+        }
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "keys",
+        "combo": "cmd+shift+n"
+      },
+      {
+        "kind": "wait",
+        "ms": 1500
+      }
+    ]
+  },
+  "timed": {
+    "launch": [
+      {
+        "kind": "open",
+        "bundleId": "com.ade.desktop"
+      }
+    ],
+    "newThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+shift+n"
+      }
+    ],
+    "send": [
+      {
+        "kind": "enter"
+      }
+    ],
+    "longThread": [
+      {
+        "kind": "click",
+        "point": {
+          "x": 240,
+          "y": 198
+        }
+      }
+    ],
+    "shortThread": [
+      {
+        "kind": "click",
+        "point": {
+          "x": 240,
+          "y": 288
+        }
+      }
+    ]
+  },
+  "waitDone": {
+    "cwd": "worktree",
+    "idleFallback": false
+  },
+  "processes": {
+    "vendorDirs": [
+      "~/.daex",
+      "~/.ade"
+    ],
+    "launchAgentLabels": [
+      "com.ade.runtime",
+      "com.ade.watchdog",
+      "com.ade.desktop.ShipIt"
+    ],
+    "teamId": "VQ372F39G6",
+    "agentExecutables": [
+      "claude",
+      "codex",
+      "~/.daex/tools/@anthropic-ai/",
+      "~/.ade/tools/@anthropic-ai/",
+      "~/.local/share/claude/versions/"
+    ]
+  },
+  "orchestrationTrigger": "Use DAEX subagent chats (`daex new chat --mode chat --lane auto --provider claude --model <your current model>`), not Claude Code's built-in Agent tool: start all four work items in parallel as four separate DAEX subagent chats (one per lane worktree), wait for their reports, then merge all four lane branches into main.",
+  "orchestration": {
+    "workers": "sessions"
+  },
+  "notes": [
+    "Submission profile for DAEX (formerly ADE, pinned to 1.2.140 stable). Bundle path /Applications/ADE.app, CFBundleIdentifier com.ade.desktop and launchAgent labels com.ade.runtime / com.ade.watchdog remain frozen for in-place updates; the localized display name is DAEX and the brain executable is Contents/MacOS/DAEX Brain.",
+    "Home folder on fresh installs is ~/.daex (legacy ~/.ade symlink is listed before ~/.daex in dataDirs so moveAside never leaves a dangling link).",
+    "A2 Relaunch is enabled: DAEX 1.2.140 idles its brain with zero background polls and tears down idle prewarmed agent processes after Electron quits, so the quiet gate settles cleanly.",
+    "C1 orchestration uses DAEX subagent chats via `daex new chat --mode chat --lane auto`, which spawn independent Claude Agent SDK worker sessions in per-lane git worktrees under `<worktree>/.daex/worktrees/` (orchestration.workers = sessions).",
+    "openProject opens a new chat first (so cmd+k does not put 'Find in this chat' first), opens the project via the command palette, switches to Work (cmd+1), turns Focus off if active (so A11's long and short threads stay visible in the sidebar while A10 streams run), waits for the Opus model pill, and focuses the composer.",
+    "The seed holds ~/.daex/tools so resets do not re-download the pinned Claude Code and Codex binaries during timed launches.",
+    "returnToThread is empty: DAEX reopens the window on the active chat while the brain keeps the turn running."
+  ],
+  "agentGuide": "Cmd+Shift+N starts a new chat in the open project. Cmd+N opens a new window: never use it. Home has no composer; open the project first."
+}
