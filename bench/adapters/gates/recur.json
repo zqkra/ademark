@@ -1,0 +1,10 @@
+{
+  "ade": "recur",
+  "runs": 5,
+  "passed": 5,
+  "at": "2026-12-10T18:35:59.929Z",
+  "harnessCommit": "4a632d419ca80885903e5e6b8283f75dd1c8531f",
+  "version": "0.9.0",
+  "bundleSha256": "7b4cfc1bc63f95bb53b475c809f18e28e29230b7afc8373ecf80962b2b2f521f",
+  "failures": []
+}

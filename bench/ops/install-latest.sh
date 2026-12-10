@@ -15,7 +15,7 @@
 #        --dry-run          print the plan; no downloads, no changes
 #
 # App keys: t3code synara bb paseo traycer orca emdash zeron diri superset
-#           cloudroom capy claude super-engineering
+#           cloudroom capy claude super-engineering recur
 # ChatGPT/Codex is skipped: v2 measures Claude only. MonoCode stays at the
 # installed 0.16.0 and is intentionally absent.
 
@@ -334,6 +334,10 @@ main() {
   if want cloudroom; then
     install_github cloudroom davidondrej/cloudroom gui-v184 \
       'Cloudroom-v[0-9]+-arm64\.dmg$' 'Cloudroom.app'
+  fi
+  if want recur; then
+    install_github recur celestiaorg/recur v0.9.0 \
+      'Recur-[0-9.]+-macos-universal\.dmg$' 'Recur.app'
   fi
   if want capy; then
     install_todo capy 'capy.ai/download is JS-rendered; installed 0.10.0 already matches the latest build'
