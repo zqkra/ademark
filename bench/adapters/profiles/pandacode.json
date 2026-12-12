@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "ade": "pandacode",
+  "app": {
+    "path": "/Applications/PandaCode.app",
+    "version": "0.3.183",
+    "bundleSha256": "041f296544207e40c9eed42a00b08ae556f9e67469375f769aee9431f0f6312f",
+    "processNames": [
+      "pandacode"
+    ]
+  },
+  "window": {
+    "w": 1360,
+    "h": 832
+  },
+  "calibration": {
+    "appName": "PandaCode",
+    "bundleId": "ai.pandacode.desktop",
+    "composerRect": {
+      "x": 282,
+      "y": 684,
+      "w": 540,
+      "h": 40
+    },
+    "activeComposerRect": null,
+    "launchComposerRect": {
+      "x": 282,
+      "y": 722,
+      "w": 540,
+      "h": 40
+    },
+    "clearKeys": [
+      "cmd+a",
+      "delete"
+    ],
+    "probe": "xkqz",
+    "threadRect": {
+      "x": 272,
+      "y": 40,
+      "w": 748,
+      "h": 620
+    },
+    "focusClick": {
+      "x": 560,
+      "y": 736
+    },
+    "masks": [],
+    "drive": "keys",
+    "dataDirs": [
+      "~/Library/Application Support/ai.pandacode.desktop",
+      "~/Library/WebKit/ai.pandacode.desktop"
+    ],
+    "launchAgents": []
+  },
+  "login": {
+    "kind": "agent-cli",
+    "files": [],
+    "signIn": null
+  },
+  "reset": {
+    "seeds": [
+      "Library/WebKit/ai.pandacode.desktop"
+    ],
+    "jsonKeys": []
+  },
+  "steps": {
+    "afterLaunch": [
+      {
+        "kind": "wait",
+        "ms": 1500
+      },
+      {
+        "kind": "clickIfText",
+        "region": {
+          "x": 890,
+          "y": 566,
+          "w": 200,
+          "h": 30
+        },
+        "texts": [
+          "Agent updates"
+        ],
+        "point": {
+          "x": 1302,
+          "y": 581
+        },
+        "timeoutMs": 1500
+      },
+      {
+        "kind": "click",
+        "point": {
+          "x": 560,
+          "y": 736
+        }
+      },
+      {
+        "kind": "wait",
+        "ms": 300
+      }
+    ],
+    "openProject": [
+      {
+        "kind": "click",
+        "point": {
+          "x": 211,
+          "y": 205
+        }
+      },
+      {
+        "kind": "wait",
+        "ms": 1000
+      },
+      {
+        "kind": "type",
+        "text": "${worktree}"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "enter"
+      },
+      {
+        "kind": "wait",
+        "ms": 2500
+      },
+      {
+        "kind": "expectText",
+        "region": {
+          "x": 20,
+          "y": 192,
+          "w": 180,
+          "h": 28
+        },
+        "text": "pandacode",
+        "timeoutMs": 15000
+      }
+    ],
+    "configure": {
+      "claude": []
+    },
+    "quit": []
+  },
+  "timed": {
+    "launch": [
+      {
+        "kind": "open",
+        "bundleId": "ai.pandacode.desktop"
+      }
+    ],
+    "newThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+n"
+      }
+    ],
+    "send": [
+      {
+        "kind": "enter"
+      }
+    ],
+    "longThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "type",
+        "text": "replay:long-2000"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "enter"
+      }
+    ],
+    "shortThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "type",
+        "text": "replay:seed"
+      },
+      {
+        "kind": "wait",
+        "ms": 400
+      },
+      {
+        "kind": "enter"
+      }
+    ]
+  },
+  "waitDone": {
+    "cwd": "worktree",
+    "idleFallback": true
+  },
+  "processes": {
+    "vendorDirs": [
+      "~/Library/Application Support/ai.pandacode.desktop"
+    ],
+    "launchAgentLabels": [],
+    "teamId": "C92N85W6NZ",
+    "agentExecutables": [
+      "claude",
+      "/Users/ademark/.local/share/claude/versions/"
+    ]
+  },
+  "orchestrationTrigger": {
+    "notCalibrated": "ADES.md 3.18: Team mode (an architect thread that dispatches worker threads) exists, but no trigger line has been calibrated; C1 rows stay invalid until one is."
+  },
+  "notes": [
+    "2026-12-12, 0.3.183 (release asset PandaCode-macOS-arm64.dmg, sha256 6666d4c4f580e39d1adee16261809d9d18c9ff510ddf278660da192a62ed6843; Contents/MacOS/pandacode sha256 041f2965...f6312f). Calibrated on a VirtualMac2,1 (Apple M5 Pro, Virtual), macOS 26.6.2 (25G83), Claude Code 2.1.303. The display there has no mode larger than 1440 x 900 at 1x, so the window is 1360 x 832 (the largest that fits under the menu bar and above the Dock), not 1600 x 1000. Every region below is in points of that window. On a bench Mac with a larger display, check composerRect, launchComposerRect and threadRect again at the board window before a run.",
+    "Regions. composerRect (282,684,540,40) is the bottom composer of an open task; launchComposerRect (282,722,540,40) is the composer of the empty start screen right after launch. threadRect (272,40,748,620) is the transcript column above the composer. focusClick (560,736) is inside both composers. clearKeys cmd+a, delete empty the composer (a contenteditable). Smoke runs smoke-pc4 and smoke-pc5: A1 read the probe in launchComposerRect ('xkqzxkd'), A2 'xkql', A3 'xkqzl', A8 p95 33.2 ms over composerRect.",
+    "Seed (reset.seeds Library/WebKit/ai.pandacode.desktop) is the localStorage of a fresh 0.3.183 after these choices: model picker Claude > Opus, then effort High (picking a model resets the effort, so the model comes first), Settings > About > Update mode Off (pandacode.autoUpdate = off), the 'Agent updates' card dismissed, and Appearance Light (pandacode.theme = light). Keys that name a project or a path are removed. The app then starts claude with --model opus --effort high --permission-mode bypassPermissions (ps on the bench machine).",
+    "Light theme, 2026-12-12. In the dark theme, A11 was invalid 5 times in each of smoke-pc2 and smoke-pc3 (setup and switch timed out). After A7, A8 and A10, two or more tasks are still streaming; PandaCode then parks its animated thread backdrop on a still frame, and over that still Vision read the seed marker 'unchanged' as 'un¢hanged', which the marker rule does not match. A11 alone (smoke-a11) was 8 of 8 valid. With the light theme in the seed, smoke-pc4 had A11 8 of 8 valid after the same A7, A8 and A10. The theme does not change what is measured; Diri uses its light theme for the same OCR reason.",
+    "calibration.probe xkqz, 2026-12-12. A3 of smoke-pc4 (rep-01) was invalid with 'Ready came from text that is not the probe'. Its frames.json: the Ready frame read 'adeff4' in composerRect while threadRect already showed the new task's heading ('What should we build in pandacode?'), so the echo was in the new task, but Vision added 'ff4' to the typed 'ade', 3 letters more than the rule allows. xkqz is Orca's probe (2026-12-05): no hex letters and no pair that occurs in PandaCode's placeholders ('Ask for follow-up changes...', 'What's the task?'). smoke-pc5 A1 to A4: 6 of 6 rows valid.",
+    "Processes. agentExecutables lists 'claude' and the Claude Code versions folder, because ~/.local/bin/claude is a link and the running process path is ~/.local/share/claude/versions/<version>. A warm spare claude is started after each task, so A5 and A7 count it as an agent. The native sampler gets these paths as written (/Users/ademark/...); on a machine whose run user is not ademark (ADEMARK_RUN_USER) the second entry does not match and A7 reports fewer than 5 agents. That is a harness gap (bench/run/context.ts sampleRulesFor does not apply core/agents.ts homeEntry), not a profile fault; on the bench Mac the paths match.",
+    "afterLaunch clicks 'Later' on the 'Agent updates' card when it shows (it appears when a newer Claude Code or Codex exists than the installed one); the seed already dismisses it, so the click is a fallback. openProject clicks the + beside 'All projects' in the sidebar, types the worktree path and presses Enter; expectText reads the project name in the sidebar. Team mode (C1) is not calibrated."
+  ],
+  "agentGuide": "Start every measured thread with Cmd+N (New task); type in the bottom composer and send with Enter. A card titled 'Agent updates' at the bottom right closes with its 'Later' button."
+}
