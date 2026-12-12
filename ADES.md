@@ -816,6 +816,42 @@ Adapter `codex-app`:
 | `quit` | default |
 | `processes` | unknown, find in pilot |
 
+### 3.18 PandaCode
+
+| Field | Value |
+|---|---|
+| Adapter ID | `pandacode` (`bench/adapters/pandacode.ts`, profile `bench/adapters/profiles/pandacode.json`) |
+| Maker, URL, license | PandaCode, https://github.com/aicodeking/pandacode, PandaCode License (MIT-based) |
+| Version | 0.3.183 stable, 2026-12-11 (verify at freeze). Release asset `PandaCode-macOS-arm64.dmg`, notarized, Team ID `C92N85W6NZ` |
+| Family | NATIVE (Tauri 2, Rust plus WKWebView; executable `Contents/MacOS/pandacode`) |
+| Data to move aside | `~/Library/Application Support/ai.pandacode.desktop` (SQLite `kingcode.sqlite3`, projects, tasks) and `~/Library/WebKit/ai.pandacode.desktop` (localStorage: model, effort and update preferences) |
+| Processes | `pandacode` plus WebKit processes by responsible PID; `claude` children, one per open task plus a warm spare |
+| Claude runs via | the Claude Code CLI on `PATH` in stream-json mode (`claude -p --input-format stream-json --output-format stream-json`), one process per task |
+| Codex runs via | the Codex CLI on `PATH` (not calibrated) |
+| Adds to context | `--append-system-prompt` with PandaCode's instructions (about 5,900 characters); its own `pandacode_*` MCP tools; a `<PandaCode task metadata>` block with the sidebar title in the user turn. B2 shows the size |
+| Writes global config | none known |
+| Pin | model `opus` and effort `high` from the composer model picker (localStorage `pandacode.model.claude`, `pandacode.effort.claude`; the app passes `--model opus --effort high`); full access is the default (`--permission-mode bypassPermissions`); auto-update off (Settings > About, localStorage `pandacode.autoUpdate` = `off`); light theme (localStorage `pandacode.theme` = `light`, see Traps) |
+| Side calls (B1) | none known; the title comes from the same turn through `pandacode_title` |
+| New thread (A3) | Cmd+N (New task) |
+| Orchestration (C1) | not calibrated: Team mode (an architect thread that dispatches worker threads) has no proven trigger line yet |
+| Drive (setup) | keystrokes and clicks (Cmd+N new task, Enter sends, Cmd+K search) |
+| Traps | auto-update from GitHub Releases (set Update mode Off); an "Agent updates" card at launch when a newer Claude Code or Codex exists; a warm spare `claude` process counts as an agent in memory tests; in the dark theme, with two or more tasks streaming, the animated thread backdrop parks on a still frame and Vision misread the seed marker ("un¢hanged"), so the seed sets the light theme; Vision misread the default probe in the composer ("adeff4"), so the profile's probe is `xkqz` |
+| Local only | Local project only. Check: no remote host and no cloud agent in the sidebar |
+
+Adapter `pandacode`:
+
+| Method | How |
+|---|---|
+| `installCheck` | `CFBundleShortVersionString` of `/Applications/PandaCode.app` and the SHA-256 of `Contents/MacOS/pandacode` |
+| `reset` | move both data folders aside, then restore the WebKit seed (model, effort, update mode, light theme) |
+| `configure` | none: the seed holds the model, effort and update mode |
+| `launch` | `open -b ai.pandacode.desktop` |
+| `newThread` | Cmd+N |
+| `send` | Enter |
+| `waitDone` | the session log under the worktree (`~/.claude/projects`), else the idle rule |
+| `quit` | default |
+| `processes` | bundle path, `pandacode`, Team ID, agent executable `claude` |
+
 ## 4. Summary
 
 | ADE | Adapter ID | Family | Drive for setup | C1 trigger | Top fairness traps |
@@ -838,3 +874,4 @@ Adapter `codex-app`:
 | Capy | `capy` | OWN | HTTP API, CDP | subagents, Captains (experimental) | own harness; no Claude subscription, API billing |
 | Claude desktop | `claude-desktop` | FIRST | Accessibility | subagents, session messages | shares `~/.claude` with the CLI; stack unknown |
 | Codex app | `codex-app` | FIRST | Accessibility | multi-agent (to verify) | moved into ChatGPT desktop; most facts unknown |
+| PandaCode | `pandacode` | NATIVE | keystrokes | Team mode (not calibrated) | auto-update; Agent updates card at launch; warm spare `claude` |
