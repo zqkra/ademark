@@ -285,7 +285,7 @@ describe("t3code dry run", () => {
       "plan: moveAside ~/.t3/userdata -> /tmp/home/ademark-aside/t3code/2026-10-19T03-04-05-123Z/userdata",
       "plan: moveAside ~/Library/Application Support/t3code-v2 -> /tmp/home/ademark-aside/t3code/2026-10-19T03-04-05-123Z/t3code-v2",
       "plan: restoreSeed /tmp/home/ademark-private/seeds/t3code/home/.t3/userdata -> /tmp/home/.t3/userdata",
-      'plan: setJsonKeys /tmp/home/.t3/userdata/client-settings.json {"sidebarThreadSortOrder":"created_at"}',
+      'plan: setJsonKeys /tmp/home/.t3/userdata/client-settings.json {"sidebarThreadSortOrder":"created_at","sidebarWorkingShelfEnabled":false}',
       `plan: restoreSnapshot ${SNAPSHOT} (apply)`,
     ]);
 

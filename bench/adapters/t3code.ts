@@ -61,9 +61,9 @@ const SEED_PATHS = [".t3/userdata"];
 // With the profile moved aside the app opened on the arena's new thread, with no onboarding.
 const DATA_DIRS = ["~/.t3/userdata", "~/Library/Application Support/t3code-v2"];
 const CLIENT_SETTINGS = "~/.t3/userdata/client-settings.json";
-// Pilot 2026-10-20: the factory `sidebarThreadSortOrder: updated_at` moves a thread when it is opened or answered, so
-// `thread.jump.N` (cmd+1 ... cmd+9) would open a different thread each A11 rep. `created_at` keeps the order fixed.
-const CLIENT_SETTINGS_FIXED = { sidebarThreadSortOrder: "created_at" };
+// A11 needs Cmd+1 and Cmd+2 to stay on the same threads. Even with creation-time sorting, a thread
+// leaving Working when its reply finishes can move ahead of both.
+const CLIENT_SETTINGS_FIXED = { sidebarThreadSortOrder: "created_at", sidebarWorkingShelfEnabled: false };
 
 const APP_HINTS: PidHints = { bundlePaths: [APP_PATH], names: [APP_NAME] };
 // The `t3` server is a child of the app; `t3 service install` would keep it alive after quit.
