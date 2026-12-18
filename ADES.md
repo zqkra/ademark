@@ -816,6 +816,43 @@ Adapter `codex-app`:
 | `quit` | default |
 | `processes` | unknown, find in pilot |
 
+### 3.18 DAEX
+
+| Field | Value |
+|---|---|
+| Adapter ID | `daex` (`bench/adapters/daex.ts`) |
+| Maker, URL, license | the DAEX maintainers, https://daex.dev (formerly https://ade-app.dev), github.com/arul28/DAEX, AGPL-3.0-only (LICENSE file) |
+| Version | read at freeze from `CFBundleShortVersionString` and the main-binary SHA-256 of `/Applications/ADE.app` (`com.ade.desktop`, localized display name `DAEX`). Record the release channel (stable or beta) |
+| Family | EL-SDK |
+| Data to move aside | `~/.daex` (machine home: runtime database, logs, tool cache, `projects.json`; legacy `~/.ade` symlink if present) and `~/Library/Application Support/ade-desktop` (Electron userData; keeps package name for in-place upgrades). Login: `~/.daex/secrets/` and `~/.daex/account-*.json`, `~/.daex/account-vault.json.enc` (rule 12). Also per project: `<project>/.daex/` (or `.ade/` when tracked; lane worktrees in `.daex/worktrees/`). Logs in `~/Library/Logs/ade-desktop` |
+| Processes | Electron set (`ADE`, `ADE Helper`, `ADE Helper (Renderer)`, `ADE Helper (GPU)`, `ADE Helper (Plugin)`) plus the DAEX brain: `Contents/MacOS/DAEX Brain` (formerly `ADE Brain`) running `Contents/Resources/ade-cli/cli.cjs serve`, under launchd as `com.ade.runtime` (KeepAlive). Also a watchdog launch agent `com.ade.watchdog` and a PTY host |
+| Claude runs via | Claude Agent SDK. The CLI comes from `CLAUDE_CODE_EXECUTABLE_PATH` when set, else DAEX's pinned copy in `~/.daex/tools` (downloaded on first use) |
+| Codex runs via | `codex app-server` |
+| Adds to context | DAEX guidance in the appended system prompt; DAEX skills as a plugin; `promptSuggestions` off by default for Claude since 1.2.139-beta.11. Measure in B1 |
+| Writes global config | none at launch known. The "Install CLI" action adds a PATH line to the shell startup file and links `~/.local/bin/daex` and `ade`; Cursor chats write `~/.cursor/hooks.json`. Diff after the block (rule 7) |
+| Pin | Claude: model `claude-opus-5-5`, effort high, full access. Telemetry: `DO_NOT_TRACK=1` through `launchctl setenv` |
+| Side calls (B1) | chat title (small-model call); Claude prompt suggestions are off by default |
+| New thread (A3) | `cmd+shift+n` (keybinding `work.chat.new`). `cmd+n` is New window: do not use |
+| Orchestration (C1) | DAEX chats start subagent chats and lane worktrees through the `daex` CLI (`daex new chat --mode chat --lane auto`); each worker runs as its own Claude Agent SDK session (`orchestration.workers: "sessions"`) |
+| Drive (setup) | bundled `daex` CLI (`Contents/Resources/ade-cli/bin/daex`, alias `ade`), `daex://` and `ade://` schemes, CDP |
+| Traps | the brain is a KeepAlive launch agent (`Contents/MacOS/DAEX Brain`) that outlives the window; bundle path `/Applications/ADE.app` and bundle ID `com.ade.desktop` stay frozen while display copy says DAEX; the composer placeholder holds probe characters (use `calibration.probe`); a fresh install downloads pinned Claude Code unless `CLAUDE_CODE_EXECUTABLE_PATH` is set or `~/.daex/tools` is seeded; account sync and cloud computers must stay off |
+| Verify in pilot | first-run screens on fresh data; open-project flow; A2 quiet gate with idle brain; C1 parallel subagent fan-out; whether `launchctl setenv` reaches the brain after bootout |
+| Local only | Local runtime only: a dedicated bench DAEX account is signed in, with no cloud computers and no paired machines. Check: `daex chat list` lists the thread on this machine, and Settings > Machines lists only this Mac |
+
+Adapter `daex`:
+
+| Method | How |
+|---|---|
+| `installCheck` | default; bundle id `com.ade.desktop` (`/Applications/ADE.app`) |
+| `reset` | default, plus `launchctl bootout gui/$UID/com.ade.runtime` and `com.ade.watchdog` before moving `~/.ade`, `~/.daex` and `ade-desktop` aside, and the arena's `.daex/` / `.ade/` folder |
+| `configure` | `launchctl setenv CLAUDE_CODE_EXECUTABLE_PATH <system claude>` and `DO_NOT_TRACK 1` before launch; model, effort and access seeded in `~/.daex/chat-launch-defaults.json` |
+| `launch` | `open -b com.ade.desktop`; the app starts the brain launch agent itself |
+| `newThread` | `cmd+shift+n` |
+| `send` | default |
+| `waitDone` | session log; `cwd` is the lane worktree |
+| `quit` | default; then list remaining DAEX processes including `DAEX Brain` |
+| `processes` | Electron set, `DAEX Brain` (`com.ade.runtime`), `com.ade.watchdog`, PTY host |
+
 ## 4. Summary
 
 | ADE | Adapter ID | Family | Drive for setup | C1 trigger | Top fairness traps |
@@ -838,3 +875,4 @@ Adapter `codex-app`:
 | Capy | `capy` | OWN | HTTP API, CDP | subagents, Captains (experimental) | own harness; no Claude subscription, API billing |
 | Claude desktop | `claude-desktop` | FIRST | Accessibility | subagents, session messages | shares `~/.claude` with the CLI; stack unknown |
 | Codex app | `codex-app` | FIRST | Accessibility | multi-agent (to verify) | moved into ChatGPT desktop; most facts unknown |
+| DAEX | `daex` | EL-SDK | `daex` CLI, `daex://` scheme, CDP | parallel subagent chats via `daex new chat --lane auto` | brain launch agent outlives window; frozen bundle id `com.ade.desktop` |

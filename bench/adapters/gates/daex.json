@@ -1,0 +1,10 @@
+{
+  "ade": "daex",
+  "runs": 5,
+  "passed": 5,
+  "at": "2026-12-17T23:12:07.727Z",
+  "harnessCommit": "27b55de0bae7260b496d9eee86de2fbac50859ba",
+  "version": "1.2.147",
+  "bundleSha256": "d4f655cec0f7b1a11367bd5f518298c639302f57af622ae9342f3224ef58651a",
+  "failures": []
+}
