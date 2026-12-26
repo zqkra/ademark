@@ -816,6 +816,44 @@ Adapter `codex-app`:
 | `quit` | default |
 | `processes` | unknown, find in pilot |
 
+### 3.18 Pill
+
+| Field | Value |
+|---|---|
+| Adapter ID | `pill` (`bench/adapters/pill.ts`, profile `bench/adapters/profiles/pill.json`) |
+| Maker, URL, license | Pill Technologies OU, https://pill.dev, github.com/pill-tech/pill, MIT |
+| Version | 1.0.1 stable, 2026-12-26 (verify at freeze). Release asset `Pill-v1.0.1-macos-universal.dmg`, notarized by Pill Technologies OU, Team ID `3GZZD2DPDP` |
+| Family | NATIVE (Tauri 2, Rust plus WKWebView; main binary `Contents/MacOS/pill-desktop` plus bundled Rust sidecars `pill-watchdog`, `pill-hub`, `pill-node`, `pill-gateway` and `pill-shim`) |
+| Data to move aside | `~/Library/Application Support/dev.pill.app` (`hub/record.db`, `hub/keys.db`, `port`, `device-token`, the node's data and agent homes under `hub/local-node/data/`), `~/Library/WebKit/dev.pill.app`, `~/Library/HTTPStorages/dev.pill.app`, `~/Library/Caches/dev.pill.app` and `~/Library/Preferences/dev.pill.app.plist` |
+| Processes | `pill-desktop` plus WebKit processes by responsible PID, `pill-watchdog`, `pill-hub`, `pill-node`, `pill-gateway`, `pill-shim`, 4 to 16 `pill-node coalition-worker` launchd jobs, and child `claude` or `codex` processes |
+| Claude runs via | the Claude Code CLI on `PATH` (or `~/.local/bin/claude`), started by a `pill-node` worker with `CLAUDE_CONFIG_DIR` set to `hub/local-node/data/homes/claude-code/.claude` |
+| Codex runs via | the Codex CLI on `PATH` (or `~/.local/bin/codex`), started by a `pill-node` worker with its home under `hub/local-node/data/homes/codex/` (not calibrated yet) |
+| Adds to context | Pill workspace instructions in the first user message and native Pill MCP tools (`pill` server). B2 measures the exact size |
+| Writes global config | none. `~/.claude` and `~/.codex` stay untouched |
+| Launch agents | `dev.pill.node.coalition.<8 hex>.<slot>`, one per CPU from 4 to 16, started and stopped by `pill-node`. The hex is the start of the SHA-256 of the node's data folder: `9c3b2922` for `/Users/ademark`, `9ee18311` for `/Users/computer`. No plist stays in `~/Library/LaunchAgents` |
+| Pin | local hub and node only; Claude Opus 5.5 at high effort as the default model; `launchctl setenv` for `PILL_HUB_RELEASE_CHECK_MS=0` (no release checks) and `PILL_VM_AUTO_FETCH=0` (no virtual machine image and agent build downloads) |
+| Side calls (B1) | one title call for each new thread. No telemetry endpoints |
+| New thread (A3) | `Cmd+N` opens a page with the composer in the middle, already focused (`timed.newThread`). `Cmd+K` opens search for A11 thread switching |
+| Orchestration (C1) | Pill Hive: a coordinator discussion starts helper threads through native Pill MCP tools (`thread_create`, `item_file`, `thread_send`). No single-line trigger is calibrated yet |
+| Drive (setup) | keystrokes (`Cmd+N` new thread, `Cmd+K` search, `Enter` sends) and the bundled CLI `Contents/MacOS/pill-hub --data <hub folder> cmd <command> <json>` |
+| Traps | the workers run the bundle's own `pill-node` with parent PID 1, so without their labels the harness takes one for the app; threads run in Pill's own folder or its own Git worktree, not in the arena folder; titles come from the model, so a search by prompt text can miss; the hub keeps its newest rows in `-wal` files after a quit |
+| Verify in pilot | Home composer focus on launch, a Claude sign-in across `reset()`, the A11 search, Track C in the arena folder, and a C1 trigger |
+| Local only | Local hub and local node on `127.0.0.1` only. Check: Settings > Places lists only this Mac, with no remote node, cloud sandbox or Tailscale peer |
+
+Adapter `pill`:
+
+| Method | How |
+|---|---|
+| `installCheck` | `CFBundleShortVersionString` of `/Applications/Pill.app` and the SHA-256 of `Contents/MacOS/pill-desktop` |
+| `reset` | move the five data paths aside, keep `hub/keys.db` with its `-wal` and `-shm`, restore the seed (`hub/owner`, `hub/record.db*`, WebKit data), boot out the worker jobs |
+| `configure` | none: the seed holds the model and effort |
+| `launch` | `open -b dev.pill.app`, then `Later` if the welcome page shows |
+| `newThread` | `Cmd+N` |
+| `send` | `Enter` |
+| `waitDone` | the idle rule: the session log is under Pill's own `CLAUDE_CONFIG_DIR` |
+| `quit` | default. On 1.0.0 every process and worker job was gone in 5.0 s |
+| `processes` | bundle path `/Applications/Pill.app`, `pill-desktop`, the worker labels, Team ID `3GZZD2DPDP`, agent executable `claude` |
+
 ## 4. Summary
 
 | ADE | Adapter ID | Family | Drive for setup | C1 trigger | Top fairness traps |
@@ -838,3 +876,4 @@ Adapter `codex-app`:
 | Capy | `capy` | OWN | HTTP API, CDP | subagents, Captains (experimental) | own harness; no Claude subscription, API billing |
 | Claude desktop | `claude-desktop` | FIRST | Accessibility | subagents, session messages | shares `~/.claude` with the CLI; stack unknown |
 | Codex app | `codex-app` | FIRST | Accessibility | multi-agent (to verify) | moved into ChatGPT desktop; most facts unknown |
+| Pill | `pill` | NATIVE | keystrokes | Pill Hive helper threads (to calibrate) | own CLAUDE_CONFIG_DIR; worker launchd jobs; worktree cwd in Track C |
