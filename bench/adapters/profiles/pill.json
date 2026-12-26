@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "ade": "pill",
+  "app": {
+    "path": "/Applications/Pill.app",
+    "version": "1.0.1",
+    "bundleSha256": "989478175aa070dae3a9a1f807e8f837811160404affe011edd98d03b9856bf5",
+    "processNames": [
+      "pill-desktop"
+    ]
+  },
+  "window": {
+    "w": 1600,
+    "h": 1000
+  },
+  "calibration": {
+    "appName": "Pill",
+    "bundleId": "dev.pill.app",
+    "composerRect": {
+      "x": 650,
+      "y": 466,
+      "w": 637,
+      "h": 33
+    },
+    "activeComposerRect": {
+      "x": 650,
+      "y": 908,
+      "w": 637,
+      "h": 32
+    },
+    "launchComposerRect": {
+      "x": 650,
+      "y": 908,
+      "w": 637,
+      "h": 32
+    },
+    "clearKeys": [
+      "cmd+a",
+      "delete"
+    ],
+    "probe": "xkqz",
+    "threadRect": {
+      "x": 595,
+      "y": 100,
+      "w": 776,
+      "h": 780
+    },
+    "focusClick": null,
+    "masks": [],
+    "drive": "keys",
+    "dataDirs": [
+      "~/Library/Application Support/dev.pill.app",
+      "~/Library/WebKit/dev.pill.app",
+      "~/Library/HTTPStorages/dev.pill.app",
+      "~/Library/Caches/dev.pill.app",
+      "~/Library/Preferences/dev.pill.app.plist"
+    ],
+    "launchAgents": [
+      "dev.pill.node.coalition.9c3b2922.0",
+      "dev.pill.node.coalition.9c3b2922.1",
+      "dev.pill.node.coalition.9c3b2922.2",
+      "dev.pill.node.coalition.9c3b2922.3",
+      "dev.pill.node.coalition.9c3b2922.4",
+      "dev.pill.node.coalition.9c3b2922.5",
+      "dev.pill.node.coalition.9c3b2922.6",
+      "dev.pill.node.coalition.9c3b2922.7",
+      "dev.pill.node.coalition.9c3b2922.8",
+      "dev.pill.node.coalition.9c3b2922.9",
+      "dev.pill.node.coalition.9c3b2922.10",
+      "dev.pill.node.coalition.9c3b2922.11",
+      "dev.pill.node.coalition.9c3b2922.12",
+      "dev.pill.node.coalition.9c3b2922.13",
+      "dev.pill.node.coalition.9c3b2922.14",
+      "dev.pill.node.coalition.9c3b2922.15",
+      "dev.pill.node.coalition.9ee18311.0",
+      "dev.pill.node.coalition.9ee18311.1",
+      "dev.pill.node.coalition.9ee18311.2",
+      "dev.pill.node.coalition.9ee18311.3",
+      "dev.pill.node.coalition.9ee18311.4",
+      "dev.pill.node.coalition.9ee18311.5",
+      "dev.pill.node.coalition.9ee18311.6",
+      "dev.pill.node.coalition.9ee18311.7",
+      "dev.pill.node.coalition.9ee18311.8",
+      "dev.pill.node.coalition.9ee18311.9",
+      "dev.pill.node.coalition.9ee18311.10",
+      "dev.pill.node.coalition.9ee18311.11",
+      "dev.pill.node.coalition.9ee18311.12",
+      "dev.pill.node.coalition.9ee18311.13",
+      "dev.pill.node.coalition.9ee18311.14",
+      "dev.pill.node.coalition.9ee18311.15"
+    ]
+  },
+  "login": {
+    "kind": "app",
+    "files": [
+      "~/Library/Application Support/dev.pill.app/hub/keys.db",
+      "~/Library/Application Support/dev.pill.app/hub/keys.db-wal",
+      "~/Library/Application Support/dev.pill.app/hub/keys.db-shm"
+    ],
+    "signIn": "Sign in to Claude Code once inside Pill in the bench account: Settings, Models, Claude Code, Install, then Sign in. Stay signed in; reset() keeps hub/keys.db, and its master key stays in the login keychain."
+  },
+  "reset": {
+    "seeds": [
+      "Library/Application Support/dev.pill.app/hub/owner",
+      "Library/Application Support/dev.pill.app/hub/record.db",
+      "Library/Application Support/dev.pill.app/hub/record.db-wal",
+      "Library/Application Support/dev.pill.app/hub/record.db-shm",
+      "Library/WebKit/dev.pill.app"
+    ],
+    "jsonKeys": []
+  },
+  "steps": {
+    "afterLaunch": [
+      {
+        "kind": "wait",
+        "ms": 2000
+      },
+      {
+        "kind": "clickIfText",
+        "region": {
+          "x": 215,
+          "y": 190,
+          "w": 220,
+          "h": 46
+        },
+        "texts": [
+          "Welcome to Pill",
+          "Welcome"
+        ],
+        "point": {
+          "x": 1363,
+          "y": 56
+        },
+        "timeoutMs": 2000
+      },
+      {
+        "kind": "wait",
+        "ms": 300
+      }
+    ],
+    "openProject": [
+      {
+        "kind": "run",
+        "argv": [
+          "/Applications/Pill.app/Contents/MacOS/pill-hub",
+          "--data",
+          "${home}/Library/Application Support/dev.pill.app/hub",
+          "cmd",
+          "thread.create",
+          "{\"title\":\"arena\",\"folder\":\"${worktree}\"}"
+        ],
+        "timeoutMs": 20000
+      },
+      {
+        "kind": "wait",
+        "ms": 1000
+      }
+    ],
+    "configure": {
+      "claude": []
+    },
+    "quit": []
+  },
+  "timed": {
+    "launch": [
+      {
+        "kind": "open",
+        "bundleId": "dev.pill.app"
+      }
+    ],
+    "newThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+n"
+      }
+    ],
+    "send": [
+      {
+        "kind": "enter"
+      }
+    ],
+    "longThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 300
+      },
+      {
+        "kind": "type",
+        "text": "replay:long-2000"
+      },
+      {
+        "kind": "wait",
+        "ms": 300
+      },
+      {
+        "kind": "enter"
+      }
+    ],
+    "shortThread": [
+      {
+        "kind": "keys",
+        "combo": "cmd+k"
+      },
+      {
+        "kind": "wait",
+        "ms": 300
+      },
+      {
+        "kind": "type",
+        "text": "replay:seed"
+      },
+      {
+        "kind": "wait",
+        "ms": 300
+      },
+      {
+        "kind": "enter"
+      }
+    ]
+  },
+  "waitDone": {
+    "cwd": "worktree",
+    "idleFallback": true
+  },
+  "processes": {
+    "vendorDirs": [
+      "~/Library/Application Support/dev.pill.app"
+    ],
+    "launchAgentLabels": [
+      "dev.pill.node.coalition.9c3b2922.0",
+      "dev.pill.node.coalition.9c3b2922.1",
+      "dev.pill.node.coalition.9c3b2922.2",
+      "dev.pill.node.coalition.9c3b2922.3",
+      "dev.pill.node.coalition.9c3b2922.4",
+      "dev.pill.node.coalition.9c3b2922.5",
+      "dev.pill.node.coalition.9c3b2922.6",
+      "dev.pill.node.coalition.9c3b2922.7",
+      "dev.pill.node.coalition.9c3b2922.8",
+      "dev.pill.node.coalition.9c3b2922.9",
+      "dev.pill.node.coalition.9c3b2922.10",
+      "dev.pill.node.coalition.9c3b2922.11",
+      "dev.pill.node.coalition.9c3b2922.12",
+      "dev.pill.node.coalition.9c3b2922.13",
+      "dev.pill.node.coalition.9c3b2922.14",
+      "dev.pill.node.coalition.9c3b2922.15",
+      "dev.pill.node.coalition.9ee18311.0",
+      "dev.pill.node.coalition.9ee18311.1",
+      "dev.pill.node.coalition.9ee18311.2",
+      "dev.pill.node.coalition.9ee18311.3",
+      "dev.pill.node.coalition.9ee18311.4",
+      "dev.pill.node.coalition.9ee18311.5",
+      "dev.pill.node.coalition.9ee18311.6",
+      "dev.pill.node.coalition.9ee18311.7",
+      "dev.pill.node.coalition.9ee18311.8",
+      "dev.pill.node.coalition.9ee18311.9",
+      "dev.pill.node.coalition.9ee18311.10",
+      "dev.pill.node.coalition.9ee18311.11",
+      "dev.pill.node.coalition.9ee18311.12",
+      "dev.pill.node.coalition.9ee18311.13",
+      "dev.pill.node.coalition.9ee18311.14",
+      "dev.pill.node.coalition.9ee18311.15"
+    ],
+    "teamId": "3GZZD2DPDP",
+    "agentExecutables": [
+      "claude",
+      "/Users/ademark/.local/share/claude/versions/"
+    ]
+  },
+  "orchestrationTrigger": {
+    "notCalibrated": "ADES.md 3.18: Pill Hive starts helper threads through native Pill MCP tools, but no single-line trigger has passed a C1 run on the bench Mac yet."
+  },
+  "notes": [
+    "Pinned to the signed 1.0.1 universal build (Pill-v1.0.1-macos-universal.dmg, SHA-256 ee9171a332f926860de2a20fdc210565ef5185cf2c976d3d6dad67b97cc53c59, pill-desktop SHA-256 989478175aa070dae3a9a1f807e8f837811160404affe011edd98d03b9856bf5, notarized, Team ID 3GZZD2DPDP). Window regions were measured on the signed 1.0.0 build on macOS 27.0.1 at 1600x1000 points in a clean home folder with the Accessibility frames of the window (same layout in 1.0.1). The 5-run ademark-user gate has not run yet, so there is no gates/pill.json.",
+    "Regions. Cmd+N opens the new thread page with its composer in the middle of the pane, already focused: composerRect (650,466,637,33). After the first message the composer docks at the bottom: activeComposerRect (650,908,637,32). The app opens on Home, whose composer is docked at the same place: launchComposerRect. The same frames came back after a quit and a relaunch. The message column is x 595 to 1371.",
+    "Open point, focus on launch: whether the Home composer takes the focus by itself was not read, because the window was not active. focusClick stays null, because one point cannot serve both the docked and the centred composer. Check it in the A1 rehearsal.",
+    "Launch agents. pill-node starts one launchd job per CPU, from 4 to 16, for its agent processes: dev.pill.node.coalition.<first 8 hex of sha256 of the node's data folder>.<slot>. Each runs Contents/MacOS/pill-node with parent PID 1 and a higher PID than pill-desktop, so without these labels the harness takes a worker with no window for the app. The prefix is 9c3b2922 for /Users/ademark and 9ee18311 for /Users/computer; both are listed. No plist is left in ~/Library/LaunchAgents.",
+    "Processes. processNames holds pill-desktop alone. Every sidecar runs from the bundle, so the bundle path finds it. A name such as pill-node would also match a separate Pill node installed in the same account, and reset() would stop it.",
+    "Sign-in. Pill signs in to Claude Code inside the app and keeps the sign-in at its local hub: the secret in hub/keys.db, the account and the settings in hub/record.db. A clean quit leaves the newest rows in the -wal files, so each set is kept or seeded with its -wal and -shm. Checked on the 1.0.0 hub: with keys.db kept and record.db and owner seeded, the account and the newest secret were still there and a project made after the seed was gone. That check used an API key account and a master key file, not a Claude sign-in and the keychain.",
+    "Seed. Launch once, press Later on the welcome page, add Claude Code, sign in, choose Claude Opus 5.5 at High as the default model, quit, then save the five seed paths. pill-hub cmd workspace.set_default_model sets the model from the command line while the app is open.",
+    "Replay (Track A). As of 1.0.1, Pill sends the member prompt as its own text block separate from workspace context and sender header. Unmodified stock matchSession matched 14 of 14 checks (replay:seed, replay:hi and replay:long-2000 on turn 1 and warm follow-ups) against ADEMark eb03592b on Linux with Claude Code 2.1.351; 3 non-replay auxiliary requests per pass (wiki index, project setup and thread naming) remain unknown. Ready for macOS gate confirmation.",
+    "Worktree (Track C), open point. A thread made with Cmd+N runs in a folder of its own under hub/local-node/data/threads. pill-hub cmd thread.create with a folder that is a Git repository runs the thread in a worktree on a branch pill/<thread id> under the same folder. The harness grades ${worktree}, so Track C needs upstream worktree grading support (same class as issue #93).",
+    "Titles (A11 and B1). Pill asks the model for a title after the first message, which is one side call for each new thread. With the replay server that title is ok, so the Cmd+K search for replay:long-2000 is not proven.",
+    "Session logs. pill-node sets CLAUDE_CONFIG_DIR to hub/local-node/data/homes/claude-code/.claude, so ~/.claude stays untouched and session-log.ts, which reads ~/.claude/projects, finds nothing. waitDone uses idleFallback.",
+    "Background work. Set PILL_HUB_RELEASE_CHECK_MS=0 and PILL_VM_AUTO_FETCH=0 with launchctl setenv before launch. Without the second, every fresh data folder downloads a virtual machine image and agent builds, which would count in A6. Quit ended every process and every launchd job in 5.0 s.",
+    "Port. As of 1.0.1, when PILL_ENGINE_PORT is unset and 127.0.0.1:27811 is already bound by another Pill node on the Mac, pill-node automatically falls back to a free local port. PILL_ENGINE_PORT can still be set via launchctl setenv to pin a specific port."
+  ],
+  "agentGuide": "Press Cmd+N for a new thread and type in the composer in the middle of the page. In a thread with messages the composer is at the bottom. Cmd+K searches threads. Enter sends."
+}
