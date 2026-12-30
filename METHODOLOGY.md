@@ -304,6 +304,10 @@ ADEMark is built like Terminal-Bench: an open harness that anyone can run, with 
 
 ## Changelog
 
+- 2026-12-30: the native helper reads one drawn word with Vision before `t0`, and opens the video file before it starts the
+  capture. Both ran on the first frame of each repetition and held the three frames of the capture queue, so the stream
+  delivered nothing for 117 to 167 ms after its third frame (A3 recordings of 3 apps). This touches A1, A2, A3, A4 and A11
+  open and switch. Rows recorded before this change carry that pause.
 - 2026-12-06: v2.0 published with run `control-2026-12-03T22-39-59Z` on the Apple M5 Pro cloud Mac from Revyl: 15 ADEs
   and the Bare CLI, Track A, Track B, C1 on 9 ADEs, and the reliability step (C2 to C5 and A12) on every ADE. C6 did not
   run: the step that reopens the thread after the restart is not calibrated. A9 is published but not ranked while its
