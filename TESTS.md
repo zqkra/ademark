@@ -182,6 +182,10 @@ wakeups_idle, wakeups_irq, energy_nj`.
 
 Measures when an app accepts typing, from the pixels only. It treats Electron, native and terminal apps the same way.
 
+Before step 1 the helper reads one drawn word with the same Vision request, and it opens `video.mov` before the capture
+starts. Both are slow the first time in a process (about 100 ms and 60 ms), each repetition is a new process, and the
+stream delivers nothing while three frames wait to be read (`queueDepth = 3`).
+
 1. Record `t0 = mach_absolute_time()` immediately before the trigger: `NSWorkspace.openApplication` (A1, A2),
    the new-thread shortcut or click (A3), or the Enter key (A4).
 2. Capture the ADE window with ScreenCaptureKit: `SCContentFilter(desktopIndependentWindow:)`, BGRA,

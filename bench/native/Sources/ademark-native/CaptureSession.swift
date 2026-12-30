@@ -81,6 +81,8 @@ final class CaptureSession: NSObject, SCStreamOutput {
     private let masksPixels: [CGRect]
     private let handler: (CapturedFrame) -> Void
     private let videoPath: String?
+    private let width: Int
+    private let height: Int
     private let delegate: StreamDelegate
     private let stopSemaphore = DispatchSemaphore(value: 0)
     private var writer: VideoWriter?
@@ -111,13 +113,15 @@ final class CaptureSession: NSObject, SCStreamOutput {
         self.signatureRect = signatureRect
         self.masksPixels = masks
         self.videoPath = videoPath
+        width = Int(target.pixelSize.width)
+        height = Int(target.pixelSize.height)
         self.handler = handler
         handlerQueue = DispatchQueue(label: "ademark.native.frames", qos: .userInteractive)
         delegate = StreamDelegate()
 
         let configuration = SCStreamConfiguration()
-        configuration.width = Int(target.pixelSize.width)
-        configuration.height = Int(target.pixelSize.height)
+        configuration.width = width
+        configuration.height = height
         configuration.sourceRect = target.sourceRect
         configuration.pixelFormat = kCVPixelFormatType_32BGRA
         configuration.minimumFrameInterval = CMTime(value: 1, timescale: 60)
@@ -140,6 +144,14 @@ final class CaptureSession: NSObject, SCStreamOutput {
 
     func start(timeoutNs: UInt64 = 10_000_000_000) throws {
         let stream = self.stream
+        // Opened before the first frame. In the frame handler it would hold the frames that wait behind it.
+        if let videoPath {
+            do {
+                writer = try VideoWriter(path: videoPath, width: width, height: height)
+            } catch {
+                writerFailed = true
+            }
+        }
         do {
             try runBlocking(timeoutNs: timeoutNs) { try await stream.startCapture() }
         } catch let error as NativeError {
@@ -192,15 +204,6 @@ final class CaptureSession: NSObject, SCStreamOutput {
         guard let pixelBuffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let frameTime = CaptureSession.frameTime(sampleBuffer, arrivalNs: Clock.nowNs())
         let dirtyRects = dirtyRectsOutsideMasks(sampleBuffer)
-        if let videoPath, writer == nil, !writerFailed {
-            do {
-                writer = try VideoWriter(path: videoPath,
-                                         width: CVPixelBufferGetWidth(pixelBuffer),
-                                         height: CVPixelBufferGetHeight(pixelBuffer))
-            } catch {
-                writerFailed = true
-            }
-        }
         writer?.append(sampleBuffer)
         let lines = Ocr.lines(in: pixelBuffer, region: visionRegion)
         let columns = signatureRect.flatMap { ColumnSignature.compute(pixelBuffer, rect: $0) }

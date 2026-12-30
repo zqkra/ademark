@@ -74,6 +74,8 @@ enum CaptureRunStarter {
                       timeoutS: Double,
                       regionIsSettleMask: Bool = false,
                       secondary: SecondaryRead? = nil) throws -> CaptureRun {
+        // Before the capture and before t0, so it is in no measured time.
+        Ocr.warmUp()
         let box = PidBox(requested: requestedPid, triggers: triggers)
         let started = Clock.nowNs()
         let deadline = started + UInt64(timeoutS * 1_000_000_000)
